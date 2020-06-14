@@ -1,0 +1,17 @@
+
+import save
+import edit
+import search
+import GUI
+import wx
+
+if __name__ == "__main__":
+    textPath=r"./curriculum.txt"
+    excelPath=r"./课程表.xlsx"
+
+    save.Create(excelPath).transfer(textPath)
+
+    app = wx.App()
+    frame = GUI.MyFrame()
+    frame.Show()
+    app.MainLoop()
