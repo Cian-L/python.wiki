@@ -1,0 +1,59 @@
+
+##建表储存
+from openpyxl import Workbook
+# from pyexcel_xls import get_data
+# from pyexcel_xls import save_data
+# import re
+# import os
+import xlrd #用来读取excel文件,不能修改数据
+# import xlwt #创建Excel文件并对其进行操作，但不能对已有的Excel文件进行修改
+# import xlutils #对已有的Excel文件进行修改
+
+
+
+class Create(object):##建表
+    def __init__(self,path):
+        self.path=path   #绝对路径（带文件名）
+        
+    def transfer(self, txtFileName):##原来给的数据是以txt文件形式出现的，这里先转成Excel表格
+        # new_XlsxFileName=txtFileName[:-3]+'xlsx'
+        wb=Workbook()
+        ws=wb.worksheets[0]
+        with open(txtFileName, encoding="UTF-8") as fp:
+            for line in fp:
+                line=line.strip().split()
+                ws.append(line)
+        # wb.save(new_XlsxFileName)
+        wb.save(self.path)
+# if __name__ == '__main__':
+#     # transfer()
+#     pass
+
+    def filter_excel(self, workbook, column_name=0, by_name='Sheet0'):
+        """
+        :param workbook:
+        :param column_name:
+        :param by_name: 对应的Sheet页
+        :return:
+        """
+        table = workbook.sheet_by_name(by_name)  # 获得表格
+        total_rows = table.nrows  # 拿到总共行数
+        columns = table.row_values(column_name)  # 某一行数据 ['姓名', '用户名', '联系方式', '密码']
+        excel_list = []
+        for one_row in range(0, total_rows):  # 从Excel第二行开始，第一行表头不算
+
+            row = table.row_values(one_row)
+            if row:
+                row_object = {}
+                for i in range(0, len(columns)):
+                    key = table.header[columns[i]]
+                    row_object[key] = row[i]  # 表头与数据对应
+
+                excel_list.append(row_object)
+
+        return excel_list #现在数据就都存在excel__list这个列表里了
+
+if __name__ == '__main__':
+    # transfer()
+    # filter_excel()
+    pass
