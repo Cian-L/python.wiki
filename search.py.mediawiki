@@ -1,0 +1,77 @@
+
+import openpyxl
+from openpyxl import Workbook
+
+class Search(object):
+    adict={ '第一节':'8:00-8:45',
+            '第二节':'8:50-9:35',
+            '第三节':'9:50-10:35',
+            '第四节':'10:40-11:25',
+            '第五节':'11:30-12:15',
+            '第六节':'13:00-13:45',
+            '第七节':'13:50-14:35',
+            '第八节':'14:45-15:30',
+            '第九节':'15:40-16:25',
+            '第十节':'16:35-17:20',
+            '第十一节':'17:25-18:10',
+            '第十二节':'18:30-19:15',
+            '第十三节':'19:20-20:05',
+            '第十四节':'20:10-20:55'}
+
+    def __init__(self,fn=r'./课程表.xlsx'):
+        wb=openpyxl.load_workbook(fn)                                                           #打开已有的excel文件
+        self.ws=wb.worksheets[0]                                                                     #打开指定索引的工作表
+
+    def searchclass(self,classname):                                                             #按课程名查找函数
+        classList=[]
+        for r in range(2,16):                                                                #按行遍历
+            for c in range(2,7):                                                            #按列遍历
+                if self.ws.cell(r,c).value==classname:                                           #进行匹配
+                    t=[classname,self.ws.cell(1,c).value,self.ws.cell(r,1).value,self.adict[self.ws.cell(r,1).value]]
+                    # time=self.adict[self.ws.cell(r,1).value]
+                    # print(t+time)                                                           #返回课程信息
+                    classList.append(t)
+        return classList
+
+    def searchtime(self,whichclass):                                                             #按时间查找函数
+        classList=[]
+        for r in range(2,16):                                                                #按行遍历
+            if self.ws.cell(r,1).value==whichclass:                                              #进行匹配
+                time2=self.adict[self.ws.cell(r,1).value]                      
+                # print(time2)                                                                #返回时间
+                classList.append(time2)
+        return classList
+
+    def searchday(self,day):            #按星期查找函数
+        classList=[]
+        day=day+1                  #列数等于星期加一
+        for i in range(2,16):           #按行遍历
+            time=self.adict[self.ws.cell(i,1).value]         #得到每一节课的时间
+            t=self.ws.cell(i,day).value+'\t\t'+self.ws.cell(i,1).value+'\t\t'+time   #输出课名，节数，时间
+            # print(t)
+            classList.append(t)
+        return classList
+
+    def searchsection(self,section):      #按第几节查找
+        classList=[]
+        g=0                            #定义一个参数  用来储存所找节数
+        for i in range(2,16):
+            if self.ws.cell(i,1).value==section:
+                g=i                     #得到节数
+        if g!=0:
+            time=self.adict[self.ws.cell(g,1).value]      #得到这节课的时间
+            for j in range(2,7):               
+                t=self.ws.cell(g,j).value+'\t\t'+self.ws.cell(1,j).value+'\t\t'+time    #输出课名，星期，时间
+                # print(t)
+                classList.append(t)
+        return classList
+
+    def getAllClassNames(self):
+        classList=set()
+        for r in range(2,16):                                                                #按行遍历
+            for c in range(2,7):                                                            #按列遍历
+                classList.add(self.ws.cell(r,c).value)
+        return classList
+
+if __name__ == "__main__":
+    pass
